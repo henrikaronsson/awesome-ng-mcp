@@ -1,0 +1,155 @@
+name: Add a resource
+description: Propose a verified MCP resource for the curated list.
+title: "[Resource]: "
+labels:
+  - resource
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read the inclusion criteria before submitting. Promotional or
+        unverifiable submissions will be closed.
+
+  - type: input
+    id: project-name
+    attributes:
+      label: Project name
+      placeholder: Project name as published by its owner
+    validations:
+      required: true
+
+  - type: input
+    id: project-url
+    attributes:
+      label: Project URL
+      description: Link to the official documentation or product page.
+      placeholder: https://example.com/project
+    validations:
+      required: true
+
+  - type: input
+    id: source-repository
+    attributes:
+      label: Source repository
+      description: Leave blank only when the project is not open source.
+      placeholder: https://github.com/owner/repository
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Suggested category
+      options:
+        - Angular
+        - TypeScript and JavaScript
+        - .NET and ASP.NET Core
+        - Databases
+        - Azure and cloud
+        - GitHub and source control
+        - Azure DevOps
+        - Browsers and frontend testing
+        - Testing and quality assurance
+        - Documentation
+        - API development
+        - Docker and containers
+        - Kubernetes
+        - Files and storage
+        - Search and knowledge retrieval
+        - Security and PII
+        - Observability and diagnostics
+        - AI coding tools
+        - General-purpose MCP servers
+        - MCP clients and hosts
+        - SDKs and libraries
+        - Learning resources
+        - Example projects
+        - Related awesome lists
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Factual description
+      description: Explain what the project enables through MCP.
+      placeholder: Exposes...
+    validations:
+      required: true
+
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: State the license or "Proprietary" when applicable.
+      placeholder: Apache-2.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Project status
+      options:
+        - Official
+        - Community
+        - Experimental
+        - Archived
+    validations:
+      required: true
+
+  - type: dropdown
+    id: execution
+    attributes:
+      label: Execution model
+      options:
+        - Local
+        - Hosted or remote
+        - Both local and hosted
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: access
+    attributes:
+      label: Access capabilities
+      options:
+        - Read-only
+        - Write access
+        - Configurable
+        - Unknown
+    validations:
+      required: true
+
+  - type: textarea
+    id: security
+    attributes:
+      label: Security considerations
+      description: |
+        Note credentials, data exposure, write access, remote processing,
+        command execution, or other meaningful risks.
+    validations:
+      required: true
+
+  - type: textarea
+    id: affiliation
+    attributes:
+      label: Submitter affiliation
+      description: Disclose your relationship to the project or write "None".
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Checklist
+      options:
+        - label: I confirmed that the project provides MCP functionality.
+          required: true
+        - label: I confirmed that the links work.
+          required: true
+        - label: I read and followed the inclusion criteria.
+          required: true
+        - label: My description is factual and contains no promotional claims.
+          required: true
+        - label: I disclosed my affiliation accurately.
+          required: true

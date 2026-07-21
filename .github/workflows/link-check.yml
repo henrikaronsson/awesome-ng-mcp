@@ -1,0 +1,32 @@
+name: Link check
+
+on:
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Check Markdown links
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: >-
+            --max-concurrency 4
+            --max-retries 5
+            --retry-wait-time 2
+            --timeout 30
+            --no-progress
+            "./**/*.md"
+          fail: true
+          token: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,15 @@
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor files
+.idea/
+.vscode/
+*.code-workspace
+*.swp
+*~
+
+# Local tooling output
+.lycheecache
+lychee/
