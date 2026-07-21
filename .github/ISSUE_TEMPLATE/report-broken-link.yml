@@ -1,0 +1,42 @@
+name: Report a broken link
+description: Report an unavailable or outdated resource URL.
+title: "[Broken link]: "
+labels:
+  - broken-link
+body:
+  - type: input
+    id: resource-name
+    attributes:
+      label: Resource name
+      placeholder: Name shown in the list
+    validations:
+      required: true
+
+  - type: input
+    id: broken-url
+    attributes:
+      label: Broken URL
+      placeholder: https://example.com/old-page
+    validations:
+      required: true
+
+  - type: input
+    id: replacement-url
+    attributes:
+      label: Replacement URL
+      description: Provide the owner's current URL when known.
+      placeholder: https://example.com/current-page
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Include the observed status or evidence of a project move.
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I retried the URL and confirmed the failure is not transient.
+          required: true
